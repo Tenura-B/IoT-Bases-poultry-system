@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Egg Farm Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-egg"></i>
+                    <h1>Smart Egg Farm</h1>
+                </div>
+                <div class="status-indicator">
+                    <div class="status-dot" id="connectionStatus"></div>
+                    <span id="connectionText">Connecting...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard-main">
+            <!-- Sensor Gauges Section -->
+            <section class="gauges-section">
+                <h2><i class="fas fa-thermometer-half"></i> Environmental Sensors</h2>
+                <div class="gauges-grid">
+                    <div class="gauge-card">
+                        <div class="gauge-header">
+                            <h3>Temperature</h3>
+                            <i class="fas fa-thermometer-half"></i>
+                        </div>
+                        <div class="gauge-container">
+                            <canvas id="tempGauge"></canvas>
+                        </div>
+                        <div class="gauge-value">
+                            <span id="tempValue">--°C</span>
+                            <div class="gauge-status" id="tempStatus">Normal</div>
+                        </div>
+                    </div>
+
+                    <div class="gauge-card">
+                        <div class="gauge-header">
+                            <h3>Humidity</h3>
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="gauge-container">
+                            <canvas id="humidityGauge"></canvas>
+                        </div>
+                        <div class="gauge-value">
+                            <span id="humidityValue">--%</span>
+                            <div class="gauge-status" id="humidityStatus">Normal</div>
+                        </div>
+                    </div>
+
+                    <div class="gauge-card">
+                        <div class="gauge-header">
+                            <h3>NH3 Level</h3>
+                            <i class="fas fa-wind"></i>
+                        </div>
+                        <div class="gauge-container">
+                            <canvas id="nh3Gauge"></canvas>
+                        </div>
+                        <div class="gauge-value">
+                            <span id="nh3Value">--ppm</span>
+                            <div class="gauge-status" id="nh3Status">Normal</div>
+                        </div>
+                    </div>
+
+                    <div class="gauge-card">
+                        <div class="gauge-header">
+                            <h3>Feed Weight</h3>
+                            <i class="fas fa-weight-hanging"></i>
+                        </div>
+                        <div class="gauge-container">
+                            <canvas id="feedGauge"></canvas>
+                        </div>
+                        <div class="gauge-value">
+                            <span id="feedValue">--g</span>
+                            <div class="gauge-status" id="feedStatus">Normal</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Control Panel Section -->
+            <section class="controls-section">
+                <h2><i class="fas fa-cogs"></i> System Controls</h2>
+                <div class="controls-grid">
+                    <div class="control-card">
+                        <div class="control-header">
+                            <h3>Temperature Fan</h3>
+                            <div class="control-mode">
+                                <select id="fanTHMode" class="mode-select">
+                                    <option value="auto">Auto</option>
+                                    <option value="manual">Manual</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="control-body">
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="fanTHToggle" class="toggle-input">
+                                <label for="fanTHToggle" class="toggle-label">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="control-status" id="fanTHStatus">OFF</div>
+                        </div>
+                    </div>
+
+                    <div class="control-card">
+                        <div class="control-header">
+                            <h3>NH3 Fan</h3>
+                            <div class="control-mode">
+                                <select id="fanNH3Mode" class="mode-select">
+                                    <option value="auto">Auto</option>
+                                    <option value="manual">Manual</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="control-body">
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="fanNH3Toggle" class="toggle-input">
+                                <label for="fanNH3Toggle" class="toggle-label">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="control-status" id="fanNH3Status">OFF</div>
+                        </div>
+                    </div>
+
+                    <div class="control-card">
+                        <div class="control-header">
+                            <h3>Water Pump</h3>
+                            <div class="control-mode">
+                                <select id="pumpMode" class="mode-select">
+                                    <option value="auto">Auto</option>
+                                    <option value="manual">Manual</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="control-body">
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="pumpToggle" class="toggle-input">
+                                <label for="pumpToggle" class="toggle-label">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="control-status" id="pumpStatus">OFF</div>
+                        </div>
+                    </div>
+
+                    <div class="control-card">
+                        <div class="control-header">
+                            <h3>Lighting</h3>
+                            <div class="control-mode">
+                                <select id="lightMode" class="mode-select">
+                                    <option value="auto">Auto</option>
+                                    <option value="manual">Manual</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="control-body">
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="lightToggle" class="toggle-input">
+                                <label for="lightToggle" class="toggle-label">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="control-status" id="lightStatus">OFF</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Status Indicators -->
+            <section class="status-section">
+                <h2><i class="fas fa-info-circle"></i> System Status</h2>
+                <div class="status-grid">
+                    <div class="status-card">
+                        <div class="status-icon water">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="status-info">
+                            <h3>Water Level</h3>
+                            <div class="status-value" id="waterStatus">Checking...</div>
+                        </div>
+                    </div>
+
+                    <div class="status-card">
+                        <div class="status-icon light">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="status-info">
+                            <h3>Light Level</h3>
+                            <div class="status-value" id="lightLevel">Checking...</div>
+                        </div>
+                    </div>
+
+                    <div class="status-card">
+                        <div class="status-icon time">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="status-info">
+                            <h3>Last Update</h3>
+                            <div class="status-value" id="lastUpdate">--:--:--</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Alerts Section -->
+            <section class="alerts-section">
+                <h2><i class="fas fa-exclamation-triangle"></i> Recent Alerts</h2>
+                <div class="alerts-container" id="alertsContainer">
+                    <div class="no-alerts">
+                        <i class="fas fa-check-circle"></i>
+                        <p>No recent alerts</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <i class="fas fa-egg fa-spin"></i>
+            <p>Connecting to farm...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
